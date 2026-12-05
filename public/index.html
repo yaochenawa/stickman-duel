@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>火柴人决斗 3D</title>
+<link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+<div id="game-container"></div>
+
+<!-- ============ 主菜单 ============ -->
+<div id="menu" class="overlay">
+  <h1 class="title">火柴人决斗 3D</h1>
+  <div class="menu-buttons">
+    <button class="btn" data-mode="bot">🤖 人机对战</button>
+    <button class="btn" data-mode="local">👥 本地双人对战</button>
+    <button class="btn" data-mode="lan">🌐 局域网对战</button>
+    <button class="btn" id="btn-settings">⚙️ 键位设置</button>
+  </div>
+  <div class="tip">提示：先选武器再开始战斗，武器决定技能与打法</div>
+</div>
+
+<!-- ============ 局域网面板 ============ -->
+<div id="lan-panel" class="overlay hidden">
+  <h2>局域网对战</h2>
+  <div class="lan-row">
+    <button class="btn small" id="btn-create-room">创建房间</button>
+    <span id="room-code-display"></span>
+  </div>
+  <div class="lan-row">
+    <input id="join-code" maxlength="4" placeholder="输入4位房间码" />
+    <button class="btn small" id="btn-join-room">加入房间</button>
+  </div>
+  <div id="lan-status" class="lan-status"></div>
+  <button class="btn small" id="btn-lan-back">返回</button>
+</div>
+
+<!-- ============ 武器选择 ============ -->
+<div id="weapon-select" class="overlay hidden">
+  <h2 id="weapon-title">选择武器</h2>
+  <div class="weapon-cards" id="weapon-cards"></div>
+  <div class="weapon-detail" id="weapon-detail"></div>
+  <div class="menu-buttons row">
+    <button class="btn small" id="btn-weapon-back">返回</button>
+    <button class="btn small" id="btn-weapon-start" disabled>开始战斗</button>
+  </div>
+</div>
+
+<!-- ============ 键位设置 ============ -->
+<div id="settings" class="overlay hidden">
+  <h2>键位设置</h2>
+  <div class="settings-grid">
+    <div class="settings-col">
+      <h3>玩家 1</h3>
+      <div class="key-row" data-player="1" data-action="left">左移动 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="1" data-action="right">右移动 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="1" data-action="jump">跳跃 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="1" data-action="attack">攻击 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="1" data-action="skill">技能 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="1" data-action="dash">冲刺/防御 <button class="key-btn">-</button></div>
+    </div>
+    <div class="settings-col">
+      <h3>玩家 2</h3>
+      <div class="key-row" data-player="2" data-action="left">左移动 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="2" data-action="right">右移动 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="2" data-action="jump">跳跃 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="2" data-action="attack">攻击 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="2" data-action="skill">技能 <button class="key-btn">-</button></div>
+      <div class="key-row" data-player="2" data-action="dash">冲刺/防御 <button class="key-btn">-</button></div>
+    </div>
+  </div>
+  <div class="menu-buttons row">
+    <button class="btn small" id="btn-settings-reset">恢复默认</button>
+    <button class="btn small" id="btn-settings-back">保存并返回</button>
+  </div>
+</div>
+
+<!-- ============ 战斗 HUD ============ -->
+<div id="hud" class="hidden">
+  <div class="hp-bar-wrap left">
+    <div class="player-name" id="p1-name">玩家 1</div>
+    <div class="hp-bar"><div class="hp-fill" id="p1-hp"></div></div>
+    <div class="weapon-label" id="p1-weapon"></div>
+    <div class="cooldown" id="p1-cd"></div>
+  </div>
+  <div class="hp-bar-wrap right">
+    <div class="player-name" id="p2-name">玩家 2</div>
+    <div class="hp-bar"><div class="hp-fill" id="p2-hp"></div></div>
+    <div class="weapon-label" id="p2-weapon"></div>
+    <div class="cooldown" id="p2-cd"></div>
+  </div>
+  <div id="round-info"></div>
+  <button id="btn-pause" class="btn small">暂停</button>
+</div>
+
+<!-- ============ 结算 ============ -->
+<div id="result" class="overlay hidden">
+  <h1 id="result-title">胜利！</h1>
+  <div class="menu-buttons">
+    <button class="btn" id="btn-rematch">再来一局</button>
+    <button class="btn" id="btn-to-menu">返回主菜单</button>
+  </div>
+</div>
+
+<div id="pause-panel" class="overlay hidden">
+  <h2>已暂停</h2>
+  <div class="menu-buttons">
+    <button class="btn" id="btn-resume">继续</button>
+    <button class="btn" id="btn-quit">退出到主菜单</button>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../node_modules/three/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>
